@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gospel of Luke - Interactive Bible Reader</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+
+    <header>
+        <h1>The Gospel of Luke</h1>
+        <p class="subtitle">World English Bible (Public Domain)</p>
+    </header>
+
+    <nav id="chapter-nav">
+        <button id="prev-btn" disabled>&larr; Previous Chapter</button>
+        <select id="chapter-select"></select>
+        <button id="next-btn">Next Chapter &rarr;</button>
+    </nav>
+
+    <main id="content">
+        <div id="loading">Loading chapter...</div>
+        <article id="chapter-content"></article>
+    </main>
+
+    <footer>
+        <p>Place names link to <a href="https://en.wikipedia.org/wiki/List_of_biblical_places" target="_blank">Wikipedia</a> for historical context.</p>
+        <p>Bible text from <a href="https://bible-api.com/" target="_blank">bible-api.com</a> using the World English Bible translation.</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
