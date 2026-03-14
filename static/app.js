@@ -166,9 +166,15 @@ async function loadPlaces() {
         const response = await fetch(`${API_BASE}/places`);
         if (response.ok) {
             const data = await response.json();
-            biblicalPlaces = data.places;
-            placeVariants = data.variants;
-            console.log('Loaded places from database');
+            // Check if we got actual data, otherwise use fallback
+            if (data.places && Object.keys(data.places).length > 0) {
+                biblicalPlaces = data.places;
+                placeVariants = data.variants || {};
+                console.log(`Loaded ${Object.keys(biblicalPlaces).length} places from database`);
+            } else {
+                console.warn('Database has no places, using fallback');
+                loadFallbackPlaces();
+            }
         } else {
             // API returned error (404, 503, etc.) - use fallback
             console.warn('API not available, using fallback places');
