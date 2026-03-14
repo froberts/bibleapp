@@ -181,10 +181,10 @@ async function loadPlaces() {
 }
 
 // Fallback places for testing without database
-// Comprehensive list of places appearing in Luke
+// Comprehensive list of places appearing in the New Testament
 function loadFallbackPlaces() {
     biblicalPlaces = {
-        // Regions and territories
+        // Major regions
         "Israel": "https://en.wikipedia.org/wiki/Land_of_Israel",
         "Judea": "https://en.wikipedia.org/wiki/Judea_(Roman_province)",
         "Judaea": "https://en.wikipedia.org/wiki/Judea_(Roman_province)",
@@ -198,16 +198,29 @@ function loadFallbackPlaces() {
         "Trachonitis": "https://en.wikipedia.org/wiki/Trachonitis",
         "Abilene": "https://en.wikipedia.org/wiki/Abilene_(ancient_city)",
         "Egypt": "https://en.wikipedia.org/wiki/Ancient_Egypt",
+        "Asia": "https://en.wikipedia.org/wiki/Asia_(Roman_province)",
+        "Macedonia": "https://en.wikipedia.org/wiki/Macedonia_(Roman_province)",
+        "Achaia": "https://en.wikipedia.org/wiki/Achaea_(Roman_province)",
+        "Galatia": "https://en.wikipedia.org/wiki/Galatia",
+        "Cappadocia": "https://en.wikipedia.org/wiki/Cappadocia",
+        "Pontus": "https://en.wikipedia.org/wiki/Pontus_(region)",
+        "Bithynia": "https://en.wikipedia.org/wiki/Bithynia",
+        "Pamphylia": "https://en.wikipedia.org/wiki/Pamphylia",
+        "Lycia": "https://en.wikipedia.org/wiki/Lycia",
+        "Cilicia": "https://en.wikipedia.org/wiki/Cilicia",
+        "Arabia": "https://en.wikipedia.org/wiki/Arabia_Petraea",
         "Phoenicia": "https://en.wikipedia.org/wiki/Phoenicia",
+        "Crete": "https://en.wikipedia.org/wiki/Crete",
+        "Cyprus": "https://en.wikipedia.org/wiki/Cyprus",
+        "Malta": "https://en.wikipedia.org/wiki/Malta",
+        "Italy": "https://en.wikipedia.org/wiki/Italia_(Roman_province)",
+        "Spain": "https://en.wikipedia.org/wiki/Hispania",
 
-        // Major cities
+        // Cities - Gospels
         "Jerusalem": "https://en.wikipedia.org/wiki/Jerusalem",
         "Bethlehem": "https://en.wikipedia.org/wiki/Bethlehem",
         "Nazareth": "https://en.wikipedia.org/wiki/Nazareth",
         "Capernaum": "https://en.wikipedia.org/wiki/Capernaum",
-        "Rome": "https://en.wikipedia.org/wiki/Ancient_Rome",
-
-        // Towns and villages in Luke
         "Bethsaida": "https://en.wikipedia.org/wiki/Bethsaida",
         "Chorazin": "https://en.wikipedia.org/wiki/Chorazin",
         "Nain": "https://en.wikipedia.org/wiki/Nain_(biblical_village)",
@@ -215,30 +228,65 @@ function loadFallbackPlaces() {
         "Bethany": "https://en.wikipedia.org/wiki/Bethany_(biblical_village)",
         "Bethphage": "https://en.wikipedia.org/wiki/Bethphage",
         "Jericho": "https://en.wikipedia.org/wiki/Jericho",
-        "Arimathea": "https://en.wikipedia.org/wiki/Arimathea",
         "Cana": "https://en.wikipedia.org/wiki/Cana",
-
-        // Coastal cities
+        "Sychar": "https://en.wikipedia.org/wiki/Sychar",
         "Tyre": "https://en.wikipedia.org/wiki/Tyre,_Lebanon",
         "Sidon": "https://en.wikipedia.org/wiki/Sidon",
-        "Zarephath": "https://en.wikipedia.org/wiki/Zarephath",
-        "Sarepta": "https://en.wikipedia.org/wiki/Zarephath",
+
+        // Cities - Acts & Epistles
+        "Antioch": "https://en.wikipedia.org/wiki/Antioch",
+        "Damascus": "https://en.wikipedia.org/wiki/Damascus",
+        "Caesarea": "https://en.wikipedia.org/wiki/Caesarea_Maritima",
+        "Joppa": "https://en.wikipedia.org/wiki/Jaffa",
+        "Lydda": "https://en.wikipedia.org/wiki/Lod",
+        "Ephesus": "https://en.wikipedia.org/wiki/Ephesus",
+        "Corinth": "https://en.wikipedia.org/wiki/Ancient_Corinth",
+        "Athens": "https://en.wikipedia.org/wiki/Athens",
+        "Philippi": "https://en.wikipedia.org/wiki/Philippi",
+        "Thessalonica": "https://en.wikipedia.org/wiki/Thessaloniki",
+        "Berea": "https://en.wikipedia.org/wiki/Berea_(Bible)",
+        "Troas": "https://en.wikipedia.org/wiki/Troas",
+        "Miletus": "https://en.wikipedia.org/wiki/Miletus",
+        "Colossae": "https://en.wikipedia.org/wiki/Colossae",
+        "Laodicea": "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus",
+        "Hierapolis": "https://en.wikipedia.org/wiki/Hierapolis",
+        "Derbe": "https://en.wikipedia.org/wiki/Derbe",
+        "Lystra": "https://en.wikipedia.org/wiki/Lystra",
+        "Iconium": "https://en.wikipedia.org/wiki/Iconium",
+        "Perga": "https://en.wikipedia.org/wiki/Perga",
+        "Attalia": "https://en.wikipedia.org/wiki/Antalya",
+        "Salamis": "https://en.wikipedia.org/wiki/Salamis,_Cyprus",
+        "Paphos": "https://en.wikipedia.org/wiki/Paphos",
+        "Tarsus": "https://en.wikipedia.org/wiki/Tarsus,_Mersin",
         "Cyrene": "https://en.wikipedia.org/wiki/Cyrene,_Libya",
+        "Rome": "https://en.wikipedia.org/wiki/Rome",
+
+        // Seven Churches of Revelation
+        "Smyrna": "https://en.wikipedia.org/wiki/Smyrna",
+        "Pergamum": "https://en.wikipedia.org/wiki/Pergamon",
+        "Pergamos": "https://en.wikipedia.org/wiki/Pergamon",
+        "Thyatira": "https://en.wikipedia.org/wiki/Thyatira",
+        "Sardis": "https://en.wikipedia.org/wiki/Sardis",
+        "Philadelphia": "https://en.wikipedia.org/wiki/Ala%C5%9Fehir",
+        "Patmos": "https://en.wikipedia.org/wiki/Patmos",
 
         // Old Testament places referenced
         "Sodom": "https://en.wikipedia.org/wiki/Sodom_and_Gomorrah",
         "Gomorrah": "https://en.wikipedia.org/wiki/Sodom_and_Gomorrah",
         "Nineveh": "https://en.wikipedia.org/wiki/Nineveh",
-        "Sheba": "https://en.wikipedia.org/wiki/Sheba",
         "Babylon": "https://en.wikipedia.org/wiki/Babylon",
         "Ur": "https://en.wikipedia.org/wiki/Ur",
         "Haran": "https://en.wikipedia.org/wiki/Harran",
         "Canaan": "https://en.wikipedia.org/wiki/Canaan",
+        "Sheba": "https://en.wikipedia.org/wiki/Sheba",
+        "Sinai": "https://en.wikipedia.org/wiki/Mount_Sinai",
+        "Zion": "https://en.wikipedia.org/wiki/Zion",
 
-        // Bodies of water
+        // Bodies of water & geography
         "Jordan": "https://en.wikipedia.org/wiki/Jordan_River",
         "Gennesaret": "https://en.wikipedia.org/wiki/Sea_of_Galilee",
         "Sea of Galilee": "https://en.wikipedia.org/wiki/Sea_of_Galilee",
+        "Tiberias": "https://en.wikipedia.org/wiki/Sea_of_Galilee",
 
         // Mountains and landmarks
         "Mount of Olives": "https://en.wikipedia.org/wiki/Mount_of_Olives",
@@ -246,20 +294,17 @@ function loadFallbackPlaces() {
         "Gethsemane": "https://en.wikipedia.org/wiki/Gethsemane",
         "Golgotha": "https://en.wikipedia.org/wiki/Calvary",
         "Calvary": "https://en.wikipedia.org/wiki/Calvary",
-        "Skull": "https://en.wikipedia.org/wiki/Calvary",
-
-        // Territory references
-        "Gerasenes": "https://en.wikipedia.org/wiki/Gadara",
-        "Gadarenes": "https://en.wikipedia.org/wiki/Gadara",
-        "Gadara": "https://en.wikipedia.org/wiki/Gadara",
-        "Gerasa": "https://en.wikipedia.org/wiki/Jerash",
-
-        // Temple
+        "Areopagus": "https://en.wikipedia.org/wiki/Areopagus",
+        "Armageddon": "https://en.wikipedia.org/wiki/Armageddon",
         "Temple": "https://en.wikipedia.org/wiki/Second_Temple",
 
-        // Cities mentioned in context
-        "Damascus": "https://en.wikipedia.org/wiki/Damascus",
-        "Antioch": "https://en.wikipedia.org/wiki/Antioch"
+        // Other places
+        "Arimathea": "https://en.wikipedia.org/wiki/Arimathea",
+        "Gadara": "https://en.wikipedia.org/wiki/Gadara",
+        "Gerasa": "https://en.wikipedia.org/wiki/Jerash",
+        "Gerasenes": "https://en.wikipedia.org/wiki/Gadara",
+        "Gadarenes": "https://en.wikipedia.org/wiki/Gadara",
+        "Zarephath": "https://en.wikipedia.org/wiki/Zarephath"
     };
 
     placeVariants = {
@@ -270,8 +315,14 @@ function loadFallbackPlaces() {
         "Judean": "Judea",
         "Nazarene": "Nazareth",
         "Cyrenian": "Cyrene",
-        "Jews": "Judea",
-        "Jewish": "Judea"
+        "Ephesian": "Ephesus",
+        "Ephesians": "Ephesus",
+        "Corinthian": "Corinth",
+        "Corinthians": "Corinth",
+        "Macedonian": "Macedonia",
+        "Thessalonians": "Thessalonica",
+        "Philippian": "Philippi",
+        "Colossian": "Colossae"
     };
 
     console.log(`Loaded ${Object.keys(biblicalPlaces).length} places`);

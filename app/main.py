@@ -194,6 +194,21 @@ def search_verses(q: str, limit: int = 50, db: Optional[Session] = Depends(get_d
     }
 
 
+@app.get("/api/refresh-places")
+def refresh_places(db: Optional[Session] = Depends(get_db)):
+    """Refresh biblical places (delete and reseed)"""
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database not configured")
+
+    from app.seeder import seed_places
+    # Delete existing places
+    db.query(Place).delete()
+    db.commit()
+    # Reseed
+    seed_places(db)
+    return {"status": "success", "message": "Places refreshed"}
+
+
 @app.get("/api/seed")
 async def trigger_seed(db: Optional[Session] = Depends(get_db)):
     """Manually trigger database seeding"""
