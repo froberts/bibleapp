@@ -159,6 +159,41 @@ def list_places(db: Optional[Session] = Depends(get_db)):
     }
 
 
+@app.get("/api/search")
+def search_verses(q: str, limit: int = 50, db: Optional[Session] = Depends(get_db)):
+    """Search for verses containing the query term"""
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database not configured - search requires database")
+
+    if not q or len(q) < 2:
+        raise HTTPException(status_code=400, detail="Search query must be at least 2 characters")
+
+    # Search verses containing the query (case-insensitive)
+    results = db.query(Verse, Chapter, Book).join(
+        Chapter, Verse.chapter_id == Chapter.id
+    ).join(
+        Book, Chapter.book_id == Book.id
+    ).filter(
+        Verse.text.ilike(f"%{q}%")
+    ).order_by(
+        Book.book_order, Chapter.chapter_number, Verse.verse_number
+    ).limit(limit).all()
+
+    return {
+        "query": q,
+        "count": len(results),
+        "results": [
+            {
+                "book": book.name,
+                "chapter": chapter.chapter_number,
+                "verse": verse.verse_number,
+                "text": verse.text
+            }
+            for verse, chapter, book in results
+        ]
+    }
+
+
 @app.get("/api/seed")
 async def trigger_seed(db: Optional[Session] = Depends(get_db)):
     """Manually trigger database seeding"""

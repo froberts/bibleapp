@@ -1,20 +1,58 @@
-// Gospel of Luke Interactive Reader
+// New Testament Interactive Reader
 // Fetches data from our FastAPI backend
 
-const TOTAL_CHAPTERS = 24;
 const API_BASE = '/api';
 
+// All 27 New Testament books with chapter counts
+const BOOKS = [
+    { name: "Matthew", chapters: 28 },
+    { name: "Mark", chapters: 16 },
+    { name: "Luke", chapters: 24 },
+    { name: "John", chapters: 21 },
+    { name: "Acts", chapters: 28 },
+    { name: "Romans", chapters: 16 },
+    { name: "1 Corinthians", chapters: 16 },
+    { name: "2 Corinthians", chapters: 13 },
+    { name: "Galatians", chapters: 6 },
+    { name: "Ephesians", chapters: 6 },
+    { name: "Philippians", chapters: 4 },
+    { name: "Colossians", chapters: 4 },
+    { name: "1 Thessalonians", chapters: 5 },
+    { name: "2 Thessalonians", chapters: 3 },
+    { name: "1 Timothy", chapters: 6 },
+    { name: "2 Timothy", chapters: 4 },
+    { name: "Titus", chapters: 3 },
+    { name: "Philemon", chapters: 1 },
+    { name: "Hebrews", chapters: 13 },
+    { name: "James", chapters: 5 },
+    { name: "1 Peter", chapters: 5 },
+    { name: "2 Peter", chapters: 3 },
+    { name: "1 John", chapters: 5 },
+    { name: "2 John", chapters: 1 },
+    { name: "3 John", chapters: 1 },
+    { name: "Jude", chapters: 1 },
+    { name: "Revelation", chapters: 22 }
+];
+
+let currentBook = "Matthew";
 let currentChapter = 1;
 let biblicalPlaces = {};
 let placeVariants = {};
 
 // DOM elements
 const chapterContent = document.getElementById('chapter-content');
+const bookSelect = document.getElementById('book-select');
 const chapterSelect = document.getElementById('chapter-select');
 const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 const loading = document.getElementById('loading');
 const themeToggle = document.getElementById('theme-toggle');
+
+// Get current book's chapter count
+function getChapterCount() {
+    const book = BOOKS.find(b => b.name === currentBook);
+    return book ? book.chapters : 1;
+}
 
 // Theme handling
 function initTheme() {
@@ -43,25 +81,50 @@ function toggleTheme() {
 
 themeToggle.addEventListener('click', toggleTheme);
 
-// Initialize the chapter selector dropdown
-function initChapterSelect() {
-    for (let i = 1; i <= TOTAL_CHAPTERS; i++) {
+// Initialize the book selector dropdown
+function initBookSelect() {
+    for (const book of BOOKS) {
         const option = document.createElement('option');
-        option.value = i;
-        option.textContent = `Chapter ${i}`;
-        chapterSelect.appendChild(option);
+        option.value = book.name;
+        option.textContent = book.name;
+        bookSelect.appendChild(option);
     }
 
+    bookSelect.addEventListener('change', (e) => {
+        currentBook = e.target.value;
+        currentChapter = 1;
+        updateChapterSelect();
+        loadChapter(1);
+    });
+}
+
+// Initialize the chapter selector dropdown
+function initChapterSelect() {
+    updateChapterSelect();
     chapterSelect.addEventListener('change', (e) => {
         loadChapter(parseInt(e.target.value));
     });
 }
 
+// Update chapter dropdown based on current book
+function updateChapterSelect() {
+    chapterSelect.innerHTML = '';
+    const chapters = getChapterCount();
+    for (let i = 1; i <= chapters; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = `Chapter ${i}`;
+        chapterSelect.appendChild(option);
+    }
+}
+
 // Update navigation buttons state
 function updateNavButtons() {
+    const chapters = getChapterCount();
     prevBtn.disabled = currentChapter <= 1;
-    nextBtn.disabled = currentChapter >= TOTAL_CHAPTERS;
+    nextBtn.disabled = currentChapter >= chapters;
     chapterSelect.value = currentChapter;
+    bookSelect.value = currentBook;
 }
 
 // Escape regex special characters
@@ -214,6 +277,11 @@ function loadFallbackPlaces() {
     console.log(`Loaded ${Object.keys(biblicalPlaces).length} places`);
 }
 
+// Convert book name to bible-api.com format
+function bookToApiName(bookName) {
+    return bookName.toLowerCase().replace(/\s+/g, '');
+}
+
 // Fetch and display a chapter
 async function loadChapter(chapterNum) {
     currentChapter = chapterNum;
@@ -222,16 +290,18 @@ async function loadChapter(chapterNum) {
     loading.style.display = 'block';
     chapterContent.innerHTML = '';
 
+    const apiBookName = bookToApiName(currentBook);
+
     try {
         // Try our API first
         let data;
-        const apiResponse = await fetch(`${API_BASE}/chapters/${chapterNum}`);
+        const apiResponse = await fetch(`${API_BASE}/books/${currentBook}/chapters/${chapterNum}`);
 
         if (apiResponse.ok) {
             data = await apiResponse.json();
         } else {
             // Fallback to bible-api.com for local testing
-            const fallbackResponse = await fetch(`https://bible-api.com/luke+${chapterNum}`);
+            const fallbackResponse = await fetch(`https://bible-api.com/${apiBookName}+${chapterNum}`);
             if (!fallbackResponse.ok) {
                 throw new Error('Could not load chapter');
             }
@@ -239,14 +309,14 @@ async function loadChapter(chapterNum) {
         }
 
         displayChapter(data);
-        window.location.hash = `chapter-${chapterNum}`;
+        window.location.hash = `${apiBookName}-${chapterNum}`;
 
     } catch (error) {
         console.error('Error fetching chapter:', error);
         chapterContent.innerHTML = `
             <div class="error">
                 <h2>Error Loading Chapter</h2>
-                <p>Could not load Luke chapter ${chapterNum}. Please check your connection and try again.</p>
+                <p>Could not load ${currentBook} chapter ${chapterNum}. Please check your connection and try again.</p>
                 <button onclick="loadChapter(${chapterNum})">Retry</button>
             </div>
         `;
@@ -258,7 +328,8 @@ async function loadChapter(chapterNum) {
 // Display the chapter content with place name links
 function displayChapter(data) {
     const chapterNum = data.chapter || data.verses[0].chapter;
-    let html = `<h2>Luke Chapter ${chapterNum}</h2>`;
+    const bookName = data.book || currentBook;
+    let html = `<h2>${bookName} ${chapterNum}</h2>`;
 
     html += `
         <div class="legend">
@@ -274,15 +345,42 @@ function displayChapter(data) {
         const linkedText = addPlaceLinks(verse.text);
 
         html += `
-            <p class="verse">
-                <span class="verse-number">${verseNum}</span>
+            <p class="verse" id="verse-${verseNum}">
+                <span class="verse-number" data-verse="${verseNum}" title="Click to copy link">${verseNum}</span>
                 ${linkedText}
             </p>
         `;
     }
 
     chapterContent.innerHTML = html;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Add click handlers to verse numbers for sharing
+    document.querySelectorAll('.verse-number').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const verseNum = el.dataset.verse;
+            const shareUrl = `${window.location.origin}${window.location.pathname}#${bookToApiName(currentBook)}-${currentChapter}-${verseNum}`;
+            copyToClipboard(shareUrl, el);
+        });
+    });
+
+    // Highlight and scroll to specific verse if set
+    if (highlightVerse) {
+        const verseEl = document.getElementById(`verse-${highlightVerse}`);
+        if (verseEl) {
+            verseEl.classList.add('verse-highlight');
+            setTimeout(() => {
+                verseEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            // Remove highlight after animation
+            setTimeout(() => {
+                verseEl.classList.remove('verse-highlight');
+            }, 3000);
+        }
+        highlightVerse = null;
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 }
 
 // Navigation event listeners
@@ -293,48 +391,213 @@ prevBtn.addEventListener('click', () => {
 });
 
 nextBtn.addEventListener('click', () => {
-    if (currentChapter < TOTAL_CHAPTERS) {
+    if (currentChapter < getChapterCount()) {
         loadChapter(currentChapter + 1);
     }
 });
 
-// Keyboard navigation
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' && currentChapter > 1) {
-        loadChapter(currentChapter - 1);
-    } else if (e.key === 'ArrowRight' && currentChapter < TOTAL_CHAPTERS) {
-        loadChapter(currentChapter + 1);
-    }
-});
+// Parse URL hash to get book, chapter, and optional verse
+function parseHash() {
+    const hash = window.location.hash.slice(1); // remove #
+    if (!hash) return { book: "Matthew", chapter: 1, verse: null };
 
-// Get initial chapter from URL hash
-function getInitialChapter() {
-    const hash = window.location.hash;
-    const match = hash.match(/chapter-(\d+)/);
-    if (match) {
-        const chapter = parseInt(match[1]);
-        if (chapter >= 1 && chapter <= TOTAL_CHAPTERS) {
-            return chapter;
+    // Try format: bookname-chapter-verse (e.g., "john-3-16")
+    const verseMatch = hash.match(/^(.+)-(\d+)-(\d+)$/);
+    if (verseMatch) {
+        const hashBook = verseMatch[1].toLowerCase();
+        const chapter = parseInt(verseMatch[2]);
+        const verse = parseInt(verseMatch[3]);
+
+        for (const book of BOOKS) {
+            if (bookToApiName(book.name) === hashBook) {
+                const validChapter = Math.min(Math.max(1, chapter), book.chapters);
+                return { book: book.name, chapter: validChapter, verse: verse };
+            }
         }
     }
-    return 1;
+
+    // Try format: bookname-chapter (e.g., "john-3", "1corinthians-5")
+    const match = hash.match(/^(.+)-(\d+)$/);
+    if (match) {
+        const hashBook = match[1].toLowerCase();
+        const chapter = parseInt(match[2]);
+
+        // Find matching book
+        for (const book of BOOKS) {
+            if (bookToApiName(book.name) === hashBook) {
+                const validChapter = Math.min(Math.max(1, chapter), book.chapters);
+                return { book: book.name, chapter: validChapter, verse: null };
+            }
+        }
+    }
+
+    // Legacy format: chapter-N (assume Matthew)
+    const legacyMatch = hash.match(/chapter-(\d+)/);
+    if (legacyMatch) {
+        return { book: "Matthew", chapter: parseInt(legacyMatch[1]), verse: null };
+    }
+
+    return { book: "Matthew", chapter: 1, verse: null };
 }
 
 // Handle browser back/forward
 window.addEventListener('hashchange', () => {
-    const chapter = getInitialChapter();
-    if (chapter !== currentChapter) {
+    const { book, chapter, verse } = parseHash();
+    if (book !== currentBook || chapter !== currentChapter) {
+        currentBook = book;
+        highlightVerse = verse;
+        updateChapterSelect();
         loadChapter(chapter);
+    } else if (verse) {
+        // Same chapter, just highlight the verse
+        const verseEl = document.getElementById(`verse-${verse}`);
+        if (verseEl) {
+            verseEl.classList.add('verse-highlight');
+            verseEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => verseEl.classList.remove('verse-highlight'), 3000);
+        }
+    }
+});
+
+// Search functionality
+const searchInput = document.getElementById('search-input');
+const searchBtn = document.getElementById('search-btn');
+const searchResults = document.getElementById('search-results');
+const searchSummary = document.getElementById('search-summary');
+const searchList = document.getElementById('search-list');
+const closeSearch = document.getElementById('close-search');
+
+async function performSearch() {
+    const query = searchInput.value.trim();
+    if (query.length < 2) {
+        alert('Please enter at least 2 characters to search');
+        return;
+    }
+
+    searchSummary.textContent = 'Searching...';
+    searchResults.classList.remove('hidden');
+    searchList.innerHTML = '';
+
+    try {
+        const response = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}&limit=50`);
+
+        if (!response.ok) {
+            if (response.status === 503) {
+                searchSummary.textContent = 'Search requires database (not available in demo mode)';
+                return;
+            }
+            throw new Error('Search failed');
+        }
+
+        const data = await response.json();
+        displaySearchResults(data);
+
+    } catch (error) {
+        console.error('Search error:', error);
+        searchSummary.textContent = 'Search failed. Please try again.';
+    }
+}
+
+function displaySearchResults(data) {
+    searchSummary.textContent = `Found ${data.count} results for "${data.query}"`;
+
+    if (data.results.length === 0) {
+        searchList.innerHTML = '<p class="no-results">No verses found matching your search.</p>';
+        return;
+    }
+
+    let html = '';
+    for (const result of data.results) {
+        const highlighted = highlightMatch(result.text, data.query);
+        html += `
+            <div class="search-result" data-book="${result.book}" data-chapter="${result.chapter}" data-verse="${result.verse}">
+                <div class="search-ref">${result.book} ${result.chapter}:${result.verse}</div>
+                <div class="search-text">${highlighted}</div>
+            </div>
+        `;
+    }
+
+    searchList.innerHTML = html;
+
+    // Add click handlers to results
+    document.querySelectorAll('.search-result').forEach(el => {
+        el.addEventListener('click', () => {
+            const book = el.dataset.book;
+            const chapter = parseInt(el.dataset.chapter);
+            const verse = parseInt(el.dataset.verse);
+            navigateToVerse(book, chapter, verse);
+        });
+    });
+}
+
+function highlightMatch(text, query) {
+    const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
+    return text.replace(regex, '<mark>$1</mark>');
+}
+
+let highlightVerse = null;  // Verse to highlight after loading
+
+// Copy text to clipboard and show feedback
+function copyToClipboard(text, element) {
+    navigator.clipboard.writeText(text).then(() => {
+        // Show feedback
+        const original = element.textContent;
+        element.textContent = '✓';
+        element.classList.add('copied');
+        setTimeout(() => {
+            element.textContent = original;
+            element.classList.remove('copied');
+        }, 1500);
+    }).catch(err => {
+        console.error('Failed to copy:', err);
+        alert('Link: ' + text);
+    });
+}
+
+function navigateToVerse(book, chapter, verse) {
+    currentBook = book;
+    highlightVerse = verse;
+    updateChapterSelect();
+    searchResults.classList.add('hidden');
+    loadChapter(chapter);
+}
+
+// Search event listeners
+searchBtn.addEventListener('click', performSearch);
+searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        performSearch();
+    }
+});
+closeSearch.addEventListener('click', () => {
+    searchResults.classList.add('hidden');
+});
+
+// Update keyboard navigation to not trigger when typing in search
+document.addEventListener('keydown', (e) => {
+    // Skip if focused on search input
+    if (document.activeElement === searchInput) return;
+
+    if (e.key === 'ArrowLeft' && currentChapter > 1) {
+        loadChapter(currentChapter - 1);
+    } else if (e.key === 'ArrowRight' && currentChapter < getChapterCount()) {
+        loadChapter(currentChapter + 1);
     }
 });
 
 // Initialize the app
 async function init() {
     initTheme();
+    initBookSelect();
     initChapterSelect();
     await loadPlaces();
-    const initialChapter = getInitialChapter();
-    loadChapter(initialChapter);
+
+    // Load from URL hash or defaults
+    const { book, chapter, verse } = parseHash();
+    currentBook = book;
+    highlightVerse = verse;
+    updateChapterSelect();
+    loadChapter(chapter);
 }
 
 init();

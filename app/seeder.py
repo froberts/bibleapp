@@ -3,21 +3,45 @@ Seed the database with Bible chapters from bible-api.com
 and biblical place names with Wikipedia links.
 Designed to support all books of the Bible.
 """
+import asyncio
 import httpx
 from sqlalchemy.orm import Session
 from app.database import Book, Chapter, Verse, Place
 
+# Delay between API calls to avoid rate limiting (in seconds)
+API_DELAY = 1.5
+
 BIBLE_API_BASE = "https://bible-api.com/"
 
-# Books we can seed - starting with Luke, expandable to all 66 books
+# All 27 New Testament books
 BIBLE_BOOKS = {
-    "Luke": {
-        "abbreviation": "LUK",
-        "testament": "New",
-        "book_order": 42,
-        "chapters": 24
-    }
-    # Future: Add all 66 books here
+    "Matthew": {"abbreviation": "MAT", "testament": "New", "book_order": 40, "chapters": 28},
+    "Mark": {"abbreviation": "MRK", "testament": "New", "book_order": 41, "chapters": 16},
+    "Luke": {"abbreviation": "LUK", "testament": "New", "book_order": 42, "chapters": 24},
+    "John": {"abbreviation": "JHN", "testament": "New", "book_order": 43, "chapters": 21},
+    "Acts": {"abbreviation": "ACT", "testament": "New", "book_order": 44, "chapters": 28},
+    "Romans": {"abbreviation": "ROM", "testament": "New", "book_order": 45, "chapters": 16},
+    "1 Corinthians": {"abbreviation": "1CO", "testament": "New", "book_order": 46, "chapters": 16},
+    "2 Corinthians": {"abbreviation": "2CO", "testament": "New", "book_order": 47, "chapters": 13},
+    "Galatians": {"abbreviation": "GAL", "testament": "New", "book_order": 48, "chapters": 6},
+    "Ephesians": {"abbreviation": "EPH", "testament": "New", "book_order": 49, "chapters": 6},
+    "Philippians": {"abbreviation": "PHP", "testament": "New", "book_order": 50, "chapters": 4},
+    "Colossians": {"abbreviation": "COL", "testament": "New", "book_order": 51, "chapters": 4},
+    "1 Thessalonians": {"abbreviation": "1TH", "testament": "New", "book_order": 52, "chapters": 5},
+    "2 Thessalonians": {"abbreviation": "2TH", "testament": "New", "book_order": 53, "chapters": 3},
+    "1 Timothy": {"abbreviation": "1TI", "testament": "New", "book_order": 54, "chapters": 6},
+    "2 Timothy": {"abbreviation": "2TI", "testament": "New", "book_order": 55, "chapters": 4},
+    "Titus": {"abbreviation": "TIT", "testament": "New", "book_order": 56, "chapters": 3},
+    "Philemon": {"abbreviation": "PHM", "testament": "New", "book_order": 57, "chapters": 1},
+    "Hebrews": {"abbreviation": "HEB", "testament": "New", "book_order": 58, "chapters": 13},
+    "James": {"abbreviation": "JAS", "testament": "New", "book_order": 59, "chapters": 5},
+    "1 Peter": {"abbreviation": "1PE", "testament": "New", "book_order": 60, "chapters": 5},
+    "2 Peter": {"abbreviation": "2PE", "testament": "New", "book_order": 61, "chapters": 3},
+    "1 John": {"abbreviation": "1JN", "testament": "New", "book_order": 62, "chapters": 5},
+    "2 John": {"abbreviation": "2JN", "testament": "New", "book_order": 63, "chapters": 1},
+    "3 John": {"abbreviation": "3JN", "testament": "New", "book_order": 64, "chapters": 1},
+    "Jude": {"abbreviation": "JUD", "testament": "New", "book_order": 65, "chapters": 1},
+    "Revelation": {"abbreviation": "REV", "testament": "New", "book_order": 66, "chapters": 22},
 }
 
 # Biblical places appearing in Luke with Wikipedia URLs
@@ -98,13 +122,32 @@ PLACE_VARIANTS = {
 }
 
 
-async def fetch_chapter(book_name: str, chapter_num: int) -> dict:
-    """Fetch a chapter from bible-api.com"""
+async def fetch_chapter(book_name: str, chapter_num: int, retries: int = 5) -> dict:
+    """Fetch a chapter from bible-api.com with retry logic"""
+    # Convert book name to API format (e.g., "1 Corinthians" -> "1corinthians")
+    api_name = book_name.lower().replace(" ", "")
+    url = f"{BIBLE_API_BASE}{api_name}+{chapter_num}"
+
     async with httpx.AsyncClient() as client:
-        url = f"{BIBLE_API_BASE}{book_name.lower()}+{chapter_num}"
-        response = await client.get(url)
-        response.raise_for_status()
-        return response.json()
+        for attempt in range(retries):
+            try:
+                response = await client.get(url, timeout=30.0)
+                if response.status_code == 429:
+                    # Rate limited - wait longer with each retry
+                    wait_time = (attempt + 1) * 5
+                    print(f"    Rate limited, waiting {wait_time}s...")
+                    await asyncio.sleep(wait_time)
+                    continue
+                response.raise_for_status()
+                return response.json()
+            except httpx.HTTPStatusError as e:
+                if attempt < retries - 1:
+                    wait_time = (attempt + 1) * 3
+                    print(f"    Error, retrying in {wait_time}s...")
+                    await asyncio.sleep(wait_time)
+                    continue
+                raise
+    raise Exception(f"Failed to fetch {book_name} {chapter_num} after {retries} attempts")
 
 
 def seed_places(db: Session):
@@ -168,6 +211,7 @@ async def seed_book(db: Session, book_name: str):
     for chapter_num in range(1, book_info["chapters"] + 1):
         print(f"  Fetching {book_name} chapter {chapter_num}...")
         data = await fetch_chapter(book_name, chapter_num)
+        await asyncio.sleep(API_DELAY)  # Rate limit protection
 
         chapter = Chapter(
             book_id=book.id,

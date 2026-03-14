@@ -5,18 +5,23 @@ from app.config import DATABASE_URL
 
 Base = declarative_base()
 
-# Database is optional - only initialize if DATABASE_URL is set
+# Initialize database connection
 engine = None
 SessionLocal = None
 
 if DATABASE_URL:
     db_url = DATABASE_URL
+
     # Handle Railway's postgres:// URL format
     if db_url.startswith("postgres://"):
         db_url = db_url.replace("postgres://", "postgresql://", 1)
 
     try:
-        engine = create_engine(db_url)
+        # SQLite needs check_same_thread=False for FastAPI
+        if db_url.startswith("sqlite"):
+            engine = create_engine(db_url, connect_args={"check_same_thread": False})
+        else:
+            engine = create_engine(db_url)
         SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     except Exception as e:
         print(f"Warning: Could not connect to database: {e}")
