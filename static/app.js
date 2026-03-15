@@ -3,8 +3,49 @@
 
 const API_BASE = '/api';
 
-// All 27 New Testament books with chapter counts
+// All 66 books of the Bible with chapter counts
 const BOOKS = [
+    // Old Testament
+    { name: "Genesis", chapters: 50 },
+    { name: "Exodus", chapters: 40 },
+    { name: "Leviticus", chapters: 27 },
+    { name: "Numbers", chapters: 36 },
+    { name: "Deuteronomy", chapters: 34 },
+    { name: "Joshua", chapters: 24 },
+    { name: "Judges", chapters: 21 },
+    { name: "Ruth", chapters: 4 },
+    { name: "1 Samuel", chapters: 31 },
+    { name: "2 Samuel", chapters: 24 },
+    { name: "1 Kings", chapters: 22 },
+    { name: "2 Kings", chapters: 25 },
+    { name: "1 Chronicles", chapters: 29 },
+    { name: "2 Chronicles", chapters: 36 },
+    { name: "Ezra", chapters: 10 },
+    { name: "Nehemiah", chapters: 13 },
+    { name: "Esther", chapters: 10 },
+    { name: "Job", chapters: 42 },
+    { name: "Psalms", chapters: 150 },
+    { name: "Proverbs", chapters: 31 },
+    { name: "Ecclesiastes", chapters: 12 },
+    { name: "Song of Solomon", chapters: 8 },
+    { name: "Isaiah", chapters: 66 },
+    { name: "Jeremiah", chapters: 52 },
+    { name: "Lamentations", chapters: 5 },
+    { name: "Ezekiel", chapters: 48 },
+    { name: "Daniel", chapters: 12 },
+    { name: "Hosea", chapters: 14 },
+    { name: "Joel", chapters: 3 },
+    { name: "Amos", chapters: 9 },
+    { name: "Obadiah", chapters: 1 },
+    { name: "Jonah", chapters: 4 },
+    { name: "Micah", chapters: 7 },
+    { name: "Nahum", chapters: 3 },
+    { name: "Habakkuk", chapters: 3 },
+    { name: "Zephaniah", chapters: 3 },
+    { name: "Haggai", chapters: 2 },
+    { name: "Zechariah", chapters: 14 },
+    { name: "Malachi", chapters: 4 },
+    // New Testament
     { name: "Matthew", chapters: 28 },
     { name: "Mark", chapters: 16 },
     { name: "Luke", chapters: 24 },
@@ -34,7 +75,7 @@ const BOOKS = [
     { name: "Revelation", chapters: 22 }
 ];
 
-let currentBook = "Matthew";
+let currentBook = "Genesis";
 let currentChapter = 1;
 let biblicalPlaces = {};
 let placeVariants = {};
@@ -187,9 +228,62 @@ async function loadPlaces() {
 }
 
 // Fallback places for testing without database
-// Comprehensive list of places appearing in the New Testament
+// Comprehensive list of places appearing in the Bible
 function loadFallbackPlaces() {
     biblicalPlaces = {
+        // Old Testament regions & nations
+        "Eden": "https://en.wikipedia.org/wiki/Garden_of_Eden",
+        "Mesopotamia": "https://en.wikipedia.org/wiki/Mesopotamia",
+        "Assyria": "https://en.wikipedia.org/wiki/Assyria",
+        "Persia": "https://en.wikipedia.org/wiki/Persia",
+        "Philistia": "https://en.wikipedia.org/wiki/Philistia",
+        "Moab": "https://en.wikipedia.org/wiki/Moab",
+        "Edom": "https://en.wikipedia.org/wiki/Edom",
+        "Ammon": "https://en.wikipedia.org/wiki/Ammon",
+        "Midian": "https://en.wikipedia.org/wiki/Midian",
+        "Gilead": "https://en.wikipedia.org/wiki/Gilead",
+        "Bashan": "https://en.wikipedia.org/wiki/Bashan",
+        "Lebanon": "https://en.wikipedia.org/wiki/Lebanon",
+
+        // Old Testament cities
+        "Shechem": "https://en.wikipedia.org/wiki/Shechem",
+        "Hebron": "https://en.wikipedia.org/wiki/Hebron",
+        "Beersheba": "https://en.wikipedia.org/wiki/Beersheba",
+        "Bethel": "https://en.wikipedia.org/wiki/Bethel",
+        "Shiloh": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)",
+        "Gilgal": "https://en.wikipedia.org/wiki/Gilgal",
+        "Ai": "https://en.wikipedia.org/wiki/Ai_(Bible)",
+        "Hazor": "https://en.wikipedia.org/wiki/Hazor",
+        "Megiddo": "https://en.wikipedia.org/wiki/Megiddo",
+        "Samaria": "https://en.wikipedia.org/wiki/Samaria",
+        "Dan": "https://en.wikipedia.org/wiki/Tel_Dan",
+        "Gaza": "https://en.wikipedia.org/wiki/Gaza_City",
+        "Ashdod": "https://en.wikipedia.org/wiki/Ashdod",
+        "Ashkelon": "https://en.wikipedia.org/wiki/Ashkelon",
+        "Ekron": "https://en.wikipedia.org/wiki/Ekron",
+        "Gath": "https://en.wikipedia.org/wiki/Gath_(city)",
+        "Susa": "https://en.wikipedia.org/wiki/Susa",
+        "Persepolis": "https://en.wikipedia.org/wiki/Persepolis",
+
+        // Mountains
+        "Sinai": "https://en.wikipedia.org/wiki/Mount_Sinai",
+        "Horeb": "https://en.wikipedia.org/wiki/Mount_Sinai",
+        "Ararat": "https://en.wikipedia.org/wiki/Mount_Ararat",
+        "Carmel": "https://en.wikipedia.org/wiki/Mount_Carmel",
+        "Hermon": "https://en.wikipedia.org/wiki/Mount_Hermon",
+        "Nebo": "https://en.wikipedia.org/wiki/Mount_Nebo",
+        "Tabor": "https://en.wikipedia.org/wiki/Mount_Tabor",
+        "Moriah": "https://en.wikipedia.org/wiki/Mount_Moriah",
+        "Ebal": "https://en.wikipedia.org/wiki/Mount_Ebal",
+        "Gerizim": "https://en.wikipedia.org/wiki/Mount_Gerizim",
+
+        // Rivers & bodies of water
+        "Euphrates": "https://en.wikipedia.org/wiki/Euphrates",
+        "Tigris": "https://en.wikipedia.org/wiki/Tigris",
+        "Nile": "https://en.wikipedia.org/wiki/Nile",
+        "Dead Sea": "https://en.wikipedia.org/wiki/Dead_Sea",
+        "Red Sea": "https://en.wikipedia.org/wiki/Red_Sea",
+
         // Major regions
         "Israel": "https://en.wikipedia.org/wiki/Land_of_Israel",
         "Judea": "https://en.wikipedia.org/wiki/Judea_(Roman_province)",
@@ -456,7 +550,7 @@ nextBtn.addEventListener('click', () => {
 // Parse URL hash to get book, chapter, and optional verse
 function parseHash() {
     const hash = window.location.hash.slice(1); // remove #
-    if (!hash) return { book: "Matthew", chapter: 1, verse: null };
+    if (!hash) return { book: "Genesis", chapter: 1, verse: null };
 
     // Try format: bookname-chapter-verse (e.g., "john-3-16")
     const verseMatch = hash.match(/^(.+)-(\d+)-(\d+)$/);
@@ -494,7 +588,7 @@ function parseHash() {
         return { book: "Matthew", chapter: parseInt(legacyMatch[1]), verse: null };
     }
 
-    return { book: "Matthew", chapter: 1, verse: null };
+    return { book: "Genesis", chapter: 1, verse: null };
 }
 
 // Handle browser back/forward

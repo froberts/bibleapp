@@ -13,8 +13,49 @@ API_DELAY = 1.5
 
 BIBLE_API_BASE = "https://bible-api.com/"
 
-# All 27 New Testament books
+# All 66 books of the Bible
 BIBLE_BOOKS = {
+    # Old Testament (39 books)
+    "Genesis": {"abbreviation": "GEN", "testament": "Old", "book_order": 1, "chapters": 50},
+    "Exodus": {"abbreviation": "EXO", "testament": "Old", "book_order": 2, "chapters": 40},
+    "Leviticus": {"abbreviation": "LEV", "testament": "Old", "book_order": 3, "chapters": 27},
+    "Numbers": {"abbreviation": "NUM", "testament": "Old", "book_order": 4, "chapters": 36},
+    "Deuteronomy": {"abbreviation": "DEU", "testament": "Old", "book_order": 5, "chapters": 34},
+    "Joshua": {"abbreviation": "JOS", "testament": "Old", "book_order": 6, "chapters": 24},
+    "Judges": {"abbreviation": "JDG", "testament": "Old", "book_order": 7, "chapters": 21},
+    "Ruth": {"abbreviation": "RUT", "testament": "Old", "book_order": 8, "chapters": 4},
+    "1 Samuel": {"abbreviation": "1SA", "testament": "Old", "book_order": 9, "chapters": 31},
+    "2 Samuel": {"abbreviation": "2SA", "testament": "Old", "book_order": 10, "chapters": 24},
+    "1 Kings": {"abbreviation": "1KI", "testament": "Old", "book_order": 11, "chapters": 22},
+    "2 Kings": {"abbreviation": "2KI", "testament": "Old", "book_order": 12, "chapters": 25},
+    "1 Chronicles": {"abbreviation": "1CH", "testament": "Old", "book_order": 13, "chapters": 29},
+    "2 Chronicles": {"abbreviation": "2CH", "testament": "Old", "book_order": 14, "chapters": 36},
+    "Ezra": {"abbreviation": "EZR", "testament": "Old", "book_order": 15, "chapters": 10},
+    "Nehemiah": {"abbreviation": "NEH", "testament": "Old", "book_order": 16, "chapters": 13},
+    "Esther": {"abbreviation": "EST", "testament": "Old", "book_order": 17, "chapters": 10},
+    "Job": {"abbreviation": "JOB", "testament": "Old", "book_order": 18, "chapters": 42},
+    "Psalms": {"abbreviation": "PSA", "testament": "Old", "book_order": 19, "chapters": 150},
+    "Proverbs": {"abbreviation": "PRO", "testament": "Old", "book_order": 20, "chapters": 31},
+    "Ecclesiastes": {"abbreviation": "ECC", "testament": "Old", "book_order": 21, "chapters": 12},
+    "Song of Solomon": {"abbreviation": "SNG", "testament": "Old", "book_order": 22, "chapters": 8},
+    "Isaiah": {"abbreviation": "ISA", "testament": "Old", "book_order": 23, "chapters": 66},
+    "Jeremiah": {"abbreviation": "JER", "testament": "Old", "book_order": 24, "chapters": 52},
+    "Lamentations": {"abbreviation": "LAM", "testament": "Old", "book_order": 25, "chapters": 5},
+    "Ezekiel": {"abbreviation": "EZK", "testament": "Old", "book_order": 26, "chapters": 48},
+    "Daniel": {"abbreviation": "DAN", "testament": "Old", "book_order": 27, "chapters": 12},
+    "Hosea": {"abbreviation": "HOS", "testament": "Old", "book_order": 28, "chapters": 14},
+    "Joel": {"abbreviation": "JOL", "testament": "Old", "book_order": 29, "chapters": 3},
+    "Amos": {"abbreviation": "AMO", "testament": "Old", "book_order": 30, "chapters": 9},
+    "Obadiah": {"abbreviation": "OBA", "testament": "Old", "book_order": 31, "chapters": 1},
+    "Jonah": {"abbreviation": "JON", "testament": "Old", "book_order": 32, "chapters": 4},
+    "Micah": {"abbreviation": "MIC", "testament": "Old", "book_order": 33, "chapters": 7},
+    "Nahum": {"abbreviation": "NAM", "testament": "Old", "book_order": 34, "chapters": 3},
+    "Habakkuk": {"abbreviation": "HAB", "testament": "Old", "book_order": 35, "chapters": 3},
+    "Zephaniah": {"abbreviation": "ZEP", "testament": "Old", "book_order": 36, "chapters": 3},
+    "Haggai": {"abbreviation": "HAG", "testament": "Old", "book_order": 37, "chapters": 2},
+    "Zechariah": {"abbreviation": "ZEC", "testament": "Old", "book_order": 38, "chapters": 14},
+    "Malachi": {"abbreviation": "MAL", "testament": "Old", "book_order": 39, "chapters": 4},
+    # New Testament (27 books)
     "Matthew": {"abbreviation": "MAT", "testament": "New", "book_order": 40, "chapters": 28},
     "Mark": {"abbreviation": "MRK", "testament": "New", "book_order": 41, "chapters": 16},
     "Luke": {"abbreviation": "LUK", "testament": "New", "book_order": 42, "chapters": 24},
@@ -44,9 +85,60 @@ BIBLE_BOOKS = {
     "Revelation": {"abbreviation": "REV", "testament": "New", "book_order": 66, "chapters": 22},
 }
 
-# Biblical places appearing in the New Testament with Wikipedia URLs
+# Biblical places appearing in the Bible with Wikipedia URLs
 # Source: https://en.wikipedia.org/wiki/List_of_biblical_places
 BIBLICAL_PLACES = {
+    # Old Testament regions & nations
+    "Eden": "https://en.wikipedia.org/wiki/Garden_of_Eden",
+    "Mesopotamia": "https://en.wikipedia.org/wiki/Mesopotamia",
+    "Assyria": "https://en.wikipedia.org/wiki/Assyria",
+    "Persia": "https://en.wikipedia.org/wiki/Persia",
+    "Philistia": "https://en.wikipedia.org/wiki/Philistia",
+    "Moab": "https://en.wikipedia.org/wiki/Moab",
+    "Edom": "https://en.wikipedia.org/wiki/Edom",
+    "Ammon": "https://en.wikipedia.org/wiki/Ammon",
+    "Midian": "https://en.wikipedia.org/wiki/Midian",
+    "Gilead": "https://en.wikipedia.org/wiki/Gilead",
+    "Bashan": "https://en.wikipedia.org/wiki/Bashan",
+    "Lebanon": "https://en.wikipedia.org/wiki/Lebanon",
+
+    # Old Testament cities
+    "Shechem": "https://en.wikipedia.org/wiki/Shechem",
+    "Hebron": "https://en.wikipedia.org/wiki/Hebron",
+    "Beersheba": "https://en.wikipedia.org/wiki/Beersheba",
+    "Bethel": "https://en.wikipedia.org/wiki/Bethel",
+    "Shiloh": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)",
+    "Gilgal": "https://en.wikipedia.org/wiki/Gilgal",
+    "Ai": "https://en.wikipedia.org/wiki/Ai_(Bible)",
+    "Hazor": "https://en.wikipedia.org/wiki/Hazor",
+    "Megiddo": "https://en.wikipedia.org/wiki/Megiddo",
+    "Dan": "https://en.wikipedia.org/wiki/Tel_Dan",
+    "Gaza": "https://en.wikipedia.org/wiki/Gaza_City",
+    "Ashdod": "https://en.wikipedia.org/wiki/Ashdod",
+    "Ashkelon": "https://en.wikipedia.org/wiki/Ashkelon",
+    "Ekron": "https://en.wikipedia.org/wiki/Ekron",
+    "Gath": "https://en.wikipedia.org/wiki/Gath_(city)",
+    "Susa": "https://en.wikipedia.org/wiki/Susa",
+    "Persepolis": "https://en.wikipedia.org/wiki/Persepolis",
+
+    # Mountains
+    "Horeb": "https://en.wikipedia.org/wiki/Mount_Sinai",
+    "Ararat": "https://en.wikipedia.org/wiki/Mount_Ararat",
+    "Carmel": "https://en.wikipedia.org/wiki/Mount_Carmel",
+    "Hermon": "https://en.wikipedia.org/wiki/Mount_Hermon",
+    "Nebo": "https://en.wikipedia.org/wiki/Mount_Nebo",
+    "Tabor": "https://en.wikipedia.org/wiki/Mount_Tabor",
+    "Moriah": "https://en.wikipedia.org/wiki/Mount_Moriah",
+    "Ebal": "https://en.wikipedia.org/wiki/Mount_Ebal",
+    "Gerizim": "https://en.wikipedia.org/wiki/Mount_Gerizim",
+
+    # Rivers & bodies of water
+    "Euphrates": "https://en.wikipedia.org/wiki/Euphrates",
+    "Tigris": "https://en.wikipedia.org/wiki/Tigris",
+    "Nile": "https://en.wikipedia.org/wiki/Nile",
+    "Dead Sea": "https://en.wikipedia.org/wiki/Dead_Sea",
+    "Red Sea": "https://en.wikipedia.org/wiki/Red_Sea",
+
     # Major regions
     "Israel": "https://en.wikipedia.org/wiki/Land_of_Israel",
     "Judea": "https://en.wikipedia.org/wiki/Judea_(Roman_province)",
